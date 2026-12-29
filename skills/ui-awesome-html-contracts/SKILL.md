@@ -8,9 +8,9 @@ metadata:
 
 # Implement UI Awesome HTML contracts
 
-Use `UIAwesome\Html\Contracts` for framework-independent interfaces. This package requires PHP 8.3 and supplies
-contracts, not concrete tags, a renderer, asset loading, or a form framework. Do not infer implementation behavior
-from a successful installation.
+Use `UIAwesome\Html\Contracts` for framework-independent interfaces. This package requires PHP 8.4 and supplies
+contracts, not concrete tags, a renderer, asset loading, or a form framework. Do not infer implementation behavior from
+a successful installation.
 
 ## Resolve the installed contract and implementation
 
@@ -19,8 +19,8 @@ package, resolve the configured vendor directory and inspect `composer/installed
 and selected `reference`. Compare `composer.lock`; it may differ from the installed files. Modified and symlinked
 checkouts are governed by actual files, not a claimed published SHA. A lock-only state is not an installed runtime.
 
-Resolve the implementing package separately. An interface's declared semantics do not prove a concrete class obeys
-them; check its source and tests. Optional interfaces and widened signatures may be absent in older installed versions.
+Resolve the implementing package separately. An interface's declared semantics do not prove a concrete class obeys them;
+check its source and tests. Optional interfaces and widened signatures may be absent in older installed versions.
 Consult only the relevant source interface/PHPDoc and local guide, or matching-revision sources at
 <https://github.com/ui-awesome/html-contracts>. Hosted Markdown is useful after verifying the source revision:
 
@@ -35,14 +35,14 @@ gap rather than assuming current hosted signatures apply to an older installatio
 
 - `RenderableInterface` extends `Stringable`; implement both `render(): string` and `__toString(): string`.
 - `Attribute\AttributesInterface` specifies immutable attribute management. Bulk `attributes()` updates supplied keys
-  while preserving other attributes; it is not whole-bag replacement. `addAttribute($key, null)` removes a key.
-  Assign or chain the returned instance; the original must stay unchanged.
+  while preserving other attributes; it is not whole-bag replacement. `addAttribute($key, null)` removes a key. Assign
+  or chain the returned instance; the original must stay unchanged.
 - `Form\FormControlInterface` combines rendering and attributes only. It does not promise `value()`, `placeholder()`,
-  `checked()`, child content, or choices. Require the relevant capability with a type/intersection or `instanceof`
-  check before calling it; retain a deliberate fallback or rejection for unsupported controls.
+  `checked()`, child content, or choices. Require the relevant capability with a type/intersection or `instanceof` check
+  before calling it; retain a deliberate fallback or rejection for unsupported controls.
 - `Attribute\ValueInterface` accepts scalar/enum/Stringable/null values, not arrays. `Form\MultiValueInterface` also
-  accepts arrays. `Form\ChoiceListInterface::isList()` returns literal `true`; list-specific `enclosedByLabel()` is
-  not an arbitrary standalone-control method. Inspect `CheckedStateInterface` separately for its broad input union.
+  accepts arrays. `Form\ChoiceListInterface::isList()` returns literal `true`; list-specific `enclosedByLabel()` is not
+  an arbitrary standalone-control method. Inspect `CheckedStateInterface` separately for its broad input union.
 - `Element\BlockInterface` means begin/end rendering in this library, not CSS block display. `begin()` returns opening
   markup for the caller to emit; `end()` is static. Preserve the concrete implementation's nesting/error behavior and
   whitespace rules instead of inventing a buffering algorithm. Inline/void markers likewise describe library contracts,
@@ -51,14 +51,14 @@ gap rather than assuming current hosted signatures apply to an older installatio
 ## Preserve content and cloning semantics
 
 `Element\ContentInterface::content()` appends encoded text; `html()` appends trusted raw markup without encoding or
-sanitizing. Both accept variadic `string|Stringable|UnitEnum` values in the current contract. Normalize backed enum values
-(including integer zero) and pure enum names before encoding or raw insertion. Avoid truthiness filtering that drops
-zero. Do not send untrusted input through `html()`.
+sanitizing. Both accept variadic `string|Stringable|UnitEnum` values in the current contract. Normalize backed enum
+values (including integer zero) and pure enum names before encoding or raw insertion. Avoid truthiness filtering that
+drops zero. Do not send untrusted input through `html()`.
 
 `getContent()` returns a string. `Element\ClearableContentInterface` is an optional extension; existing content
-implementations need not provide `clearContent()`. When supported, `clearContent()->content($value)` replaces accumulated
-content with encoded text while preserving other component state. A shallow clone alone does not establish isolation
-of mutable nested objects; test the actual state changed by the implementation.
+implementations need not provide `clearContent()`. When supported, `clearContent()->content($value)` replaces
+accumulated content with encoded text while preserving other component state. A shallow clone alone does not establish
+isolation of mutable nested objects; test the actual state changed by the implementation.
 
 Keep public implementations compatible with the full interface parameter unions and `static` return types. If upgrading
 contracts widens a parameter, verify concrete implementations and overrides together; consumer call compatibility does
