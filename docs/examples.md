@@ -32,8 +32,8 @@ echo new Greeting();
 
 ## Preserve immutable updates
 
-Attribute methods return a new instance. Bulk updates preserve unspecified attributes; a null single value removes
-an attribute. Keep the returned instance rather than expecting the original object to change.
+Attribute methods return a new instance. Bulk updates preserve unspecified attributes; a null single value removes an
+attribute. Keep the returned instance rather than expecting the original object to change.
 
 ```php
 use UIAwesome\Html\Contracts\Attribute\AttributesInterface;
@@ -92,14 +92,14 @@ function renderSearch(FormControlInterface&PlaceholderInterface $control): strin
 }
 ```
 
-Use `Attribute\ValueInterface` for single values and `Form\MultiValueInterface` when arrays are needed. Do not
-assume a control implementing the base form contract supports either one. Check capabilities before optional operations.
+Use `Attribute\ValueInterface` for single values and `Form\MultiValueInterface` when arrays are needed. Do not assume a
+control implementing the base form contract supports either one. Check capabilities before optional operations.
 
 ## Begin and end rendering
 
 `Element\BlockInterface::begin()` returns opening markup to emit; `end()` is static and closes the matching rendering
-block. Buffering, nesting and whitespace depend on the implementation, so test these with the concrete package.
-The block/inline/void names describe this library's rendering contracts, not CSS display or HTML validity checks.
+block. Buffering, nesting and whitespace depend on the implementation, so test these with the concrete package. The
+block/inline/void names describe this library's rendering contracts, not CSS display or HTML validity checks.
 
 ## Signature compatibility
 

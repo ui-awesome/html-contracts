@@ -31,7 +31,7 @@
 ### Installation
 
 ```bash
-composer require ui-awesome/html-contracts:^0.2
+composer require ui-awesome/html-contracts:^0.3
 ```
 
 ### Basic usage
@@ -69,18 +69,32 @@ Methods: `addAttribute()`, `attributes()`, `class()`, `getAttribute()`, `getAttr
 
 #### ContentInterface
 
-Contract for immutable encoded element content. `content(string|Stringable|UnitEnum ...$values)` normalizes enum
-values before HTML encoding; `getContent()` returns accumulated content, and `html(string|Stringable|UnitEnum ...$values)`
-normalizes enum values and appends trusted raw HTML without encoding or sanitizing. Backed enums use their value (including integer zero); pure enums use their name.
+Contract for immutable encoded element content. `content(string|Stringable|UnitEnum ...$values)` normalizes enum values
+before HTML encoding; `getContent()` returns accumulated content, and `html(string|Stringable|UnitEnum ...$values)`
+normalizes enum values and appends trusted raw HTML without encoding or sanitizing. Backed enums use their value
+(including integer zero); pure enums use their name.
 
-Existing callers remain compatible. Implementations and overrides retaining the old narrower signature must be
-updated; see [signature compatibility](https://github.com/ui-awesome/html-contracts/blob/main/docs/examples.md#signature-compatibility) before upgrading implementations.
+Existing callers remain compatible. Implementations and overrides retaining the old narrower signature must be updated;
+see
+[signature compatibility](https://github.com/ui-awesome/html-contracts/blob/main/docs/examples.md#signature-compatibility)
+before upgrading implementations.
+
+Purify markup that comes from users before passing it to `html()`, for example with
+[`ui-awesome/html-purifier`](https://github.com/ui-awesome/html-purifier), which rebuilds untrusted HTML5 from an
+allowlist policy:
+
+```php
+use uiawesome\htmlpurifier\Purifier;
+
+// $element implements ContentInterface; $comment is untrusted HTML.
+$element = $element->html(new Purifier()->purify($comment));
+```
 
 #### ClearableContentInterface
 
-Optional capability extending `ContentInterface`. `clearContent()` returns a new instance with empty content,
-preserving other component state. Existing `ContentInterface` implementations need no changes.
-Call `clearContent()->content($value)` to replace accumulated content with encoded text.
+Optional capability extending `ContentInterface`. `clearContent()` returns a new instance with empty content, preserving
+other component state. Existing `ContentInterface` implementations need no changes. Call
+`clearContent()->content($value)` to replace accumulated content with encoded text.
 
 #### FormControlInterface
 
@@ -106,7 +120,11 @@ Practical guides for implementing framework-independent HTML interfaces and veri
 
 - 📚 [Installation guide](https://github.com/ui-awesome/html-contracts/blob/main/docs/installation.md)
 - 💡 [Implementation examples](https://github.com/ui-awesome/html-contracts/blob/main/docs/examples.md)
+- ⬆️ [Upgrade guide](UPGRADE.md)
 - 🧪 [Testing guide](https://github.com/ui-awesome/html-contracts/blob/main/docs/testing.md)
+
+The guides and the [API reference](https://yii2-framework.github.io/docs/extensions/html-contracts/reference/) generated
+from the PHPDoc in `src/` are published at <https://yii2-framework.github.io/docs/extensions/html-contracts/>.
 
 ## AI assistance
 
@@ -116,15 +134,14 @@ of a page by appending `index.md` to its URL. The
 installation, client setup and verification.
 
 - 🤖 [`ui-awesome-html-contracts` skill](https://github.com/ui-awesome/html-contracts/blob/main/docs/agents.md):
-  immutable implementations, encoded versus raw content,
-  and explicit form-control capabilities.
+  immutable implementations, encoded versus raw content, and explicit form-control capabilities.
 
-See the [repository guides](#documentation), the [skill source](skills/ui-awesome-html-contracts/SKILL.md), the source PHPDoc and
-the [changelog](CHANGELOG.md). This interfaces-only package does not supply a renderer or require Yii.
+See the [repository guides](#documentation), the [skill source](skills/ui-awesome-html-contracts/SKILL.md), the source
+PHPDoc and the [changelog](CHANGELOG.md). This interfaces-only package does not supply a renderer or require Yii.
 
 ## Package information
 
-[![PHP](https://img.shields.io/badge/%3E%3D8.3-777BB4.svg?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/releases/8.3/en.php)
+[![PHP](https://img.shields.io/badge/%3E%3D8.4-777BB4.svg?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/releases/8.4/en.php)
 [![Latest Stable Version](https://img.shields.io/packagist/v/ui-awesome/html-contracts.svg?style=for-the-badge&logo=packagist&logoColor=white&label=Stable)](https://packagist.org/packages/ui-awesome/html-contracts)
 [![Total Downloads](https://img.shields.io/packagist/dt/ui-awesome/html-contracts.svg?style=for-the-badge&logo=composer&logoColor=white&label=Downloads)](https://packagist.org/packages/ui-awesome/html-contracts)
 

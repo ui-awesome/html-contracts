@@ -27,14 +27,16 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
-        "php": "^8.3"
+        "php": "^8.4"
     },
     "require-dev": {
-        "maglnet/composer-require-checker": "^4.1",
-        "php-forge/coding-standard": "^0.3",
+        "php-forge/coding-standard": "^0.4",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.2",
-        "phpstan/phpstan-strict-rules": "^2.0"
+        "phpstan/phpstan-strict-rules": "^2.0.3"
+    },
+    "suggest": {
+        "ui-awesome/html-purifier": "Purifies untrusted HTML before it reaches ContentInterface::html()."
     },
     "autoload": {
         "psr-4": {
@@ -43,7 +45,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.3.x-dev"
+            "dev-main": "0.4.x-dev"
         },
         "skills": {
             "source": "skills"
@@ -58,47 +60,21 @@
     "scripts": {
         "actionlint": "actionlint",
         "check-dependencies": "composer-require-checker check",
-        "codespell": "codespell --config .github/linters/.codespellrc",
         "ecs": "ecs check --fix",
         "ecs-check": "ecs check --ansi",
-        "editorconfig-checker": "editorconfig-checker -config .github/linters/.editorconfig-checker.json",
-        "gitleaks": "gitleaks git --config .github/linters/.gitleaks.toml --redact",
-        "markdownlint": "markdownlint-cli2 --config .github/linters/.markdown-lint.yml '**/*.md'",
-        "prettier": "prettier --check '**/*.md' '**/*.{yml,yaml}'",
-        "quality": [
-            "@actionlint",
-            "@codespell",
-            "@editorconfig-checker",
-            "@markdownlint",
-            "@prettier",
-            "@yamllint"
-        ],
         "rector": "rector process",
         "rector-check": "rector process --dry-run",
-        "security": [
-            "@zizmor",
-            "@gitleaks"
-        ],
         "static": "phpstan --memory-limit=-1",
-        "yamllint": "yamllint -c .github/linters/.yamllint.yml .github",
         "zizmor": "zizmor --persona=pedantic .github"
     },
     "scripts-descriptions": {
         "actionlint": "Lints GitHub Actions workflows with actionlint.",
         "check-dependencies": "Verifies that used symbols are declared as Composer dependencies.",
-        "codespell": "Checks spelling with codespell.",
         "ecs": "Applies coding standard fixes with ECS.",
         "ecs-check": "Checks coding standards with ECS without modifying files.",
-        "editorconfig-checker": "Checks files against the EditorConfig rules.",
-        "gitleaks": "Scans Git history for secrets with Gitleaks.",
-        "markdownlint": "Lints Markdown files with markdownlint-cli2.",
-        "prettier": "Checks Markdown and YAML formatting with Prettier defaults.",
-        "quality": "Runs all repository quality checks.",
         "rector": "Applies automated refactoring with Rector.",
         "rector-check": "Previews Rector refactoring without modifying files.",
-        "security": "Runs the workflow security and secret scanning checks.",
         "static": "Runs static analysis with PHPStan.",
-        "yamllint": "Lints YAML files with yamllint.",
         "zizmor": "Audits GitHub Actions workflows with zizmor."
     }
 }
